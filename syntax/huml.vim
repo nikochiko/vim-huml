@@ -11,10 +11,11 @@ endif
 syntax case match
 
 " Version declaration
-syntax match humlVersion /^%HUML\s\+\d\+\.\d\+\s*\(#.*\)\?$/
+syntax match humlVersion /^%HUML\s\+\d\+\.\d\+\s*\(#\s.*\)\?$/
 
 " Comments
-syntax match humlComment /#.*$/ containedin=ALL
+syntax match humlComment /#\s.*$/
+syntax match humlInlineComment /#\s.*$/ contained
 
 " Keys - must come before separators to avoid conflicts
 syntax match humlVectorKey /^\s*\zs\("\?\)\h[-\w.]*\1\ze\s*::/ nextgroup=humlVectorSeparator
@@ -45,14 +46,15 @@ syntax match humlEmpty /\[\]\|{}/
 syntax match humlComma /,/ contained
 
 " Value regions - these define what can appear after separators
-syntax region humlVectorValue start=/\s*/ end=/$/ end=/^\s*\ze\S/me=s-1 contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlComma,humlInlineKey,humlInlineSeparator,humlComment
-syntax region humlScalarValue start=/\s*/ end=/$/ contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlComment
-syntax region humlListValue start=/\s*/ end=/$/ end=/^\s*\ze\S/me=s-1 contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlComment
-syntax region humlListInlineDictValue start=/\s*/ end=/$/ end=/^\s*\ze\S/me=s-1 contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlComma,humlInlineKey,humlInlineSeparator,humlComment
+syntax region humlVectorValue start=/\s*/ end=/$/ end=/^\s*\ze\S/me=s-1 contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlComma,humlInlineKey,humlInlineSeparator,humlInlineComment
+syntax region humlScalarValue start=/\s*/ end=/$/ contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlInlineComment
+syntax region humlListValue start=/\s*/ end=/$/ end=/^\s*\ze\S/me=s-1 contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlInlineComment
+syntax region humlListInlineDictValue start=/\s*/ end=/$/ end=/^\s*\ze\S/me=s-1 contained contains=humlString,humlTripleString,humlBacktick,humlNumber,humlBoolean,humlNull,humlEmpty,humlComma,humlInlineKey,humlInlineSeparator,humlInlineComment
 
 " Highlight links
 highlight link humlVersion         PreProc
 highlight link humlComment         Comment
+highlight link humlInlineComment   Comment
 highlight link humlVectorKey       Identifier
 highlight link humlScalarKey       Identifier
 highlight link humlInlineKey       Identifier
